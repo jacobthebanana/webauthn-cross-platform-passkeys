@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "WebAuthn Cross-Platform Proxy",
+  "version": "1.0.0",
+  "description": "Use hardware security keys on websites that require platform authenticators",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-script.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": []
+}
